@@ -1,0 +1,12 @@
+/chiffrement.yaml
+/configmap.yaml
+/deployment.yaml
+/namespace-postgres.yaml
+/namespace.yaml
+/nginx-pod.yaml
+/postgresdb
+/secret.yaml
+/services.yaml
+/values-prod.yaml
+/volume.yaml
+/volumeclaim.yaml
