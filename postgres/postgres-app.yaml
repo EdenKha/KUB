@@ -6,9 +6,9 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/<votre-org>/k8s-tp-miage.git
+    repoURL: https://github.com/EdenKha/k8s-tp-miage.git
     targetRevision: main
-    path: postgres
+    path: postgresdb
   destination:
     server: https://kubernetes.default.svc
     namespace: postgres
