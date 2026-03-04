@@ -1,12 +1,51 @@
-/chiffrement.yaml
-/configmap.yaml
-/deployment.yaml
-/namespace-postgres.yaml
-/namespace.yaml
-/nginx-pod.yaml
-/postgresdb
-/secret.yaml
-/services.yaml
-/values-prod.yaml
-/volume.yaml
-/volumeclaim.yaml
+# Vim
+.swp
+.swo
+*~
+.tmp
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Kubernetes
+*.yaml.bak
+*.yml.bak
+
+# Helm
+charts/
+.helmignore
+Chart.lock
+
+# Git
+.git/
+.gitignore
+
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Temporary files
+*.tmp
+*.temp
+.temp/
+
+# Secrets and sensitive data
+secret*.yaml
+secret*.yml
+*-secret.yaml
+*-secret.yml
+.env
+.env.local
+.env.*.local
+
+# Generated files
+vault-*.tgz
+*.tar.gz

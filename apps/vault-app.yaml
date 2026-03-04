@@ -1,0 +1,36 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: vault
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/hashicorp/vault-helm
+    targetRevision: v0.27.0
+    chart: vault
+    helm:
+      valuesObject:
+        server:
+          ha:
+            enabled: true
+            replicas: 3
+            raft:
+              enabled: true
+              setNodeId: true
+          serviceAccount:
+            create: true
+          ingress:
+            enabled: true
+            className: "nginx"
+            hosts:
+              - host: vault.example.com
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: vault
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

@@ -1,0 +1,35 @@
+# postgresdb/values.yaml
+replicaCount: 1
+
+image:
+  repository: postgres
+  tag: "16"
+  pullPolicy: IfNotPresent
+
+env:
+  POSTGRES_DB: testdb
+  POSTGRES_USER: testuser
+  POSTGRES_PASSWORD: testpassword
+
+service:
+  type: ClusterIP
+  port: 5432
+
+storage:
+  storageClass: standard
+  size: 10Gi
+  mountPath: /var/lib/postgresql/data
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 250m
+    memory: 256Mi
+
+httpRoute:
+  enabled: false
+
+ingress:
+  enabled: false

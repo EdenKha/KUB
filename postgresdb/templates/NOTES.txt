@@ -1,0 +1,11 @@
+PostgreSQL has been deployed successfully!
+
+To connect to your PostgreSQL database:
+
+1. Port-forward to access the database:
+   kubectl port-forward -n {{ .Release.Namespace }} svc/{{ .Release.Name }} 5432:5432
+
+2. Connect using:
+   psql -h localhost -p 5432 -U {{ .Values.env.POSTGRES_USER }} -d {{ .Values.env.POSTGRES_DB }}
+
+3. When prompted, use password: {{ .Values.env.POSTGRES_PASSWORD }}
